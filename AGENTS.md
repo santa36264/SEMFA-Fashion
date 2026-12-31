@@ -94,7 +94,7 @@ The following technology choices are fixed.
 | Additional styling | Custom CSS |
 | Routing | Vue Router |
 | State management | Pinia |
-| Icons | Lucide Vue Next |
+| Icons | @lucide/vue |
 | Unit testing | Vitest |
 | Component testing | Vue Test Utils |
 | E2E testing | Playwright |

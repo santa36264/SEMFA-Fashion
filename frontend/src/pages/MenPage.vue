@@ -1,1 +1,7 @@
-<template><div>Men</div></template>
+<script setup lang="ts">
+import CollectionPage from './CollectionPage.vue'
+</script>
+
+<template>
+  <CollectionPage collection="men" />
+</template>

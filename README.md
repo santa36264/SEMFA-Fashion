@@ -57,7 +57,7 @@ The project uses the following approved technologies.
 | Custom CSS | Brand-specific styling |
 | Vue Router | Application routing |
 | Pinia | State management |
-| Lucide Vue Next | Icons |
+| @lucide/vue | Icons |
 | Vitest | Unit testing |
 | Vue Test Utils | Component testing |
 | Playwright | End-to-end testing |
