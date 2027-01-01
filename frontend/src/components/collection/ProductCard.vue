@@ -4,9 +4,9 @@
       <div class="relative aspect-[3/4] overflow-hidden bg-ivory">
         <img :src="product.image" :alt="product.imageAlt" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" />
         <img v-if="product.secondaryImage" :src="product.secondaryImage" :alt="''" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100" loading="lazy" />
-        <span v-if="product.badge" class="absolute left-2 top-2 border border-black bg-black px-2 py-1 text-[0.625rem] uppercase tracking-[0.16em] text-ivory">
+        <BaseBadge v-if="product.badge" :variant="badgeVariant" class="absolute left-2 top-2">
           {{ product.badge }}
-        </span>
+        </BaseBadge>
       </div>
       <div class="mt-3">
         <h3 class="m-0 text-sm font-medium leading-snug">{{ product.name }}</h3>
@@ -14,14 +14,17 @@
           <span>{{ product.price }}</span>
           <span v-if="product.originalPrice" class="text-stone line-through">{{ product.originalPrice }}</span>
         </div>
-        <div v-if="product.colors.length" class="mt-2 flex items-center gap-1.5" aria-label="Available development colors">
-          <span
-            v-for="color in product.colors"
-            :key="color.name"
-            class="h-3 w-3 rounded-full border border-stone/50"
-            :style="{ backgroundColor: color.hex }"
-            :title="color.name"
-          />
+        <div v-if="product.colors.length" class="mt-2">
+          <span class="sr-only">Available development colors: {{ colorNames }}</span>
+          <ul class="flex list-none items-center gap-1.5" aria-hidden="true">
+            <li
+              v-for="color in product.colors"
+              :key="color.name"
+              class="h-3 w-3 rounded-full border border-stone/50"
+              :style="{ backgroundColor: color.hex }"
+              :title="color.name"
+            />
+          </ul>
         </div>
       </div>
     </RouterLink>
@@ -38,8 +41,20 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { Heart } from '@lucide/vue'
+import BaseBadge from '../BaseBadge.vue'
 import type { Product } from '../../types/catalog'
 
-defineProps<{ product: Product }>()
+const props = defineProps<{ product: Product }>()
+
+const badgeVariants = {
+  NEW: 'new',
+  BESTSELLER: 'bestseller',
+  'LIMITED EDITION': 'limited',
+  SALE: 'sale',
+} as const
+
+const badgeVariant = computed(() => (props.product.badge ? badgeVariants[props.product.badge] : undefined))
+const colorNames = computed(() => props.product.colors.map((color) => color.name).join(', '))
 </script>

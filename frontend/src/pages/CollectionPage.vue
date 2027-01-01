@@ -1,5 +1,5 @@
-<script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+﻿<script setup lang="ts">
+import { computed, onServerPrefetch, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import CollectionBreadcrumbs from '../components/collection/CollectionBreadcrumbs.vue'
 import CollectionHero from '../components/collection/CollectionHero.vue'
@@ -12,13 +12,14 @@ import CollectionEditorialFeature from '../components/collection/CollectionEdito
 import CollectionLoadingState from '../components/collection/CollectionLoadingState.vue'
 import CollectionEmptyState from '../components/collection/CollectionEmptyState.vue'
 import CollectionErrorState from '../components/collection/CollectionErrorState.vue'
-import { getCollectionConfig } from '../config/collections'
-import { loadCollectionPage } from '../services/catalogService'
-import type { CollectionKey, Product, CategorySlug } from '../types/catalog'
+import { getCollectionConfig, COLLECTION_PAGE_SIZE } from '../config/collections'
+import { useCollectionStore } from '../stores/collectionStore'
+import type { CollectionKey, CategorySlug } from '../types/catalog'
 
 const props = defineProps<{ collection: CollectionKey }>()
 const route = useRoute()
 const router = useRouter()
+const store = useCollectionStore()
 const config = computed(() => getCollectionConfig(props.collection))
 const activeCategorySlug = computed(() => {
   const value = route.params.category
@@ -27,11 +28,6 @@ const activeCategorySlug = computed(() => {
 const activeCategory = computed(() =>
   config.value.categories.find((category) => category.slug === activeCategorySlug.value),
 )
-const products = ref<Product[]>([])
-const total = ref(0)
-const hasMore = ref(false)
-const loading = ref(true)
-const error = ref(false)
 
 function getPage() {
   const value = Array.isArray(route.query.page) ? route.query.page[0] : route.query.page
@@ -40,19 +36,7 @@ function getPage() {
 }
 
 async function load() {
-  loading.value = true
-  error.value = false
-  try {
-    const page = getPage()
-    const result = await loadCollectionPage(props.collection, activeCategorySlug.value, page, 4)
-    products.value = result.items
-    total.value = result.total
-    hasMore.value = result.hasMore
-  } catch {
-    error.value = true
-  } finally {
-    loading.value = false
-  }
+  await store.load(props.collection, activeCategorySlug.value, getPage(), COLLECTION_PAGE_SIZE)
   updateMetadata()
 }
 
@@ -82,9 +66,16 @@ function updateMetadata() {
   meta.content = description
 }
 
+onServerPrefetch(async () => {
+  await load()
+})
+
 watch(
   () => [props.collection, route.params.category, route.query.page],
-  () => void load(),
+  () => {
+    if (import.meta.env.SSR) return
+    void load()
+  },
   { immediate: true },
 )
 </script>
@@ -94,16 +85,16 @@ watch(
     <CollectionBreadcrumbs :collection="config" :category="activeCategory" />
     <CollectionHero :config="config" />
     <CategoryNavigation :collection="config" :active-category="activeCategory" />
-    <CollectionIntroduction :config="config" :category-name="activeCategory?.label" :product-count="total" />
-    <CollectionToolbar :product-count="total" />
+    <CollectionIntroduction :config="config" :category-name="activeCategory?.label" :product-count="store.total" />
+    <CollectionToolbar :product-count="store.total" />
 
     <section class="mx-auto max-w-[1536px] px-4 py-10 sm:px-6 sm:py-12 lg:px-8" aria-label="Collection products">
-      <CollectionLoadingState v-if="loading" />
-      <CollectionErrorState v-else-if="error" @retry="load" />
-      <CollectionEmptyState v-else-if="total === 0" :parent-href="`/${config.key}`" />
+      <CollectionLoadingState v-if="store.loading" />
+      <CollectionErrorState v-else-if="store.error" @retry="load" />
+      <CollectionEmptyState v-else-if="store.total === 0" :parent-href="`/${config.key}`" />
       <template v-else>
-        <ProductGrid :products="products" />
-        <ProductPagination :has-more="hasMore" :loading="loading" @load-more="loadMore" />
+        <ProductGrid :products="store.items" />
+        <ProductPagination :has-more="store.hasMore" :loading="store.loading" @load-more="loadMore" />
       </template>
     </section>
 

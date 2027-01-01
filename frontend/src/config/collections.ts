@@ -1,5 +1,7 @@
-import heroImage from '../assets/hero.png'
-import type { CollectionConfig, CollectionKey, CategorySlug } from '../types/catalog'
+﻿import heroImage from '../assets/hero.png'
+import type { CollectionConfig, CollectionKey } from '../types/catalog'
+
+export const COLLECTION_PAGE_SIZE = 4
 
 export const menCategories: CollectionConfig['categories'] = [
   { slug: 'new-arrivals', label: 'New Arrivals' },
@@ -44,7 +46,7 @@ export const collectionConfigs: Record<CollectionKey, CollectionConfig> = {
       ctaHref: '/men/new-arrivals',
     },
     editorial: {
-      eyebrow: 'MEN’S EDITORIAL',
+      eyebrow: "MEN'S EDITORIAL",
       headline: 'BEYOND THE ESSENTIALS.',
       description: 'Explore the pieces that define contemporary menswear.',
       image: heroImage,
@@ -68,7 +70,7 @@ export const collectionConfigs: Record<CollectionKey, CollectionConfig> = {
       ctaHref: '/women/new-arrivals',
     },
     editorial: {
-      eyebrow: 'WOMEN’S EDITORIAL',
+      eyebrow: "WOMEN'S EDITORIAL",
       headline: 'AN EXPRESSION OF ELEGANCE.',
       description: 'Discover the details that make every look distinctive.',
       image: heroImage,

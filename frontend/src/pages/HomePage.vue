@@ -99,7 +99,9 @@ function submitNewsletter() {
           <img src="../assets/hero.png" alt="Featured collection" class="h-[420px] w-full object-cover" />
           <div>
             <h2 class="m-0 text-3xl">THE ART OF EVERYDAY ELEGANCE</h2>
-            <BaseButton variant="secondary" class="mt-6">Explore</BaseButton>
+            <RouterLink to="/men" class="mt-6 inline-flex min-h-11 items-center justify-center border border-black px-6 py-3 text-xs font-medium uppercase tracking-[0.18em] transition-colors hover:bg-black hover:text-ivory">
+              Explore
+            </RouterLink>
           </div>
         </div>
       </BaseContainer>
@@ -142,7 +144,7 @@ function submitNewsletter() {
             <input v-model="newsletterEmail" type="email" placeholder="Email address" aria-label="Email address" class="min-h-11 min-w-0 border border-sand bg-transparent px-4 py-3 sm:min-w-60" />
             <BaseButton variant="primary" :loading="newsletterStatus === 'loading'">Subscribe</BaseButton>
           </form>
-          <p v-if="newsletterMessage" class="mt-4 text-sm" :class="newsletterStatus === 'error' ? 'text-[#8B3A3A]' : 'text-[#2E6B4F]'">{{ newsletterMessage }}</p>
+          <p v-if="newsletterMessage" class="mt-4 text-sm" :class="newsletterStatus === 'error' ? 'text-error' : 'text-success'">{{ newsletterMessage }}</p>
         </div>
       </BaseContainer>
     </BaseSection>
@@ -165,8 +167,8 @@ function submitNewsletter() {
           </div>
           <div>
             <h3 class="mb-4 text-sm uppercase tracking-[0.14em] text-ivory">Legal</h3>
-            <a href="#" class="mb-2 block text-sm text-sand">Privacy</a>
-            <a href="#" class="mb-2 block text-sm text-sand">Terms</a>
+            <span class="mb-2 block text-sm text-sand">Privacy</span>
+            <span class="mb-2 block text-sm text-sand">Terms</span>
           </div>
         </div>
         <p class="mt-12 text-xs text-stone">© SEMFA Fashion</p>

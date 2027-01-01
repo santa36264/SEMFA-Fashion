@@ -6,6 +6,8 @@
   --color-ivory: #F5F2EC;
   --color-sand: #C5B8A5;
   --color-stone: #77736C;
+  --color-error: #8B3A3A;
+  --color-success: #2E6B4F;
   --font-heading: "Playfair Display", Georgia, serif;
   --font-body: "Inter", system-ui, sans-serif;
 }

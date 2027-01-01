@@ -1,4 +1,4 @@
-import { renderToString } from '@vue/server-renderer'
+﻿import { renderToString } from '@vue/server-renderer'
 import { createApp } from './app'
 import { getCollectionConfig } from './config/collections'
 import type { CollectionKey } from './types/catalog'
@@ -10,7 +10,7 @@ export interface SeoMetadata {
 }
 
 export async function render(url: string) {
-  const { app, router } = createApp(url)
+  const { app, router, pinia } = createApp(url)
   await router.push(url)
   await router.isReady()
   const html = await renderToString(app)
@@ -38,5 +38,8 @@ export async function render(url: string) {
     }
   }
 
-  return { html, status: router.currentRoute.value.matched.length ? 200 : 404, metadata }
+  const piniaState = JSON.stringify(pinia.state.value).replace(/</g, '\\u003c')
+  const currentRoute = router.currentRoute.value
+  const isNotFound = currentRoute.name === 'not-found' || currentRoute.matched.length === 0
+  return { html, status: isNotFound ? 404 : 200, metadata, piniaState }
 }
