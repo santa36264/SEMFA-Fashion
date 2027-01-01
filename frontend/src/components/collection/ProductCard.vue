@@ -4,7 +4,7 @@
       <div class="relative aspect-[3/4] overflow-hidden bg-ivory">
         <img :src="product.image" :alt="product.imageAlt" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" />
         <img v-if="product.secondaryImage" :src="product.secondaryImage" :alt="''" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100" loading="lazy" />
-        <BaseBadge v-if="product.badge" :variant="badgeVariant" class="absolute left-2 top-2">
+        <BaseBadge v-if="product.badge" :variant="resolveBadgeVariant(product.badge)" class="absolute left-2 top-2">
           {{ product.badge }}
         </BaseBadge>
       </div>
@@ -44,17 +44,9 @@
 import { computed } from 'vue'
 import { Heart } from '@lucide/vue'
 import BaseBadge from '../BaseBadge.vue'
+import { resolveBadgeVariant } from '../../utils/badges'
 import type { Product } from '../../types/catalog'
 
 const props = defineProps<{ product: Product }>()
-
-const badgeVariants = {
-  NEW: 'new',
-  BESTSELLER: 'bestseller',
-  'LIMITED EDITION': 'limited',
-  SALE: 'sale',
-} as const
-
-const badgeVariant = computed(() => (props.product.badge ? badgeVariants[props.product.badge] : undefined))
 const colorNames = computed(() => props.product.colors.map((color) => color.name).join(', '))
 </script>

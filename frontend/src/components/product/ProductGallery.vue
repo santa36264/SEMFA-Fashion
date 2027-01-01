@@ -98,8 +98,8 @@ function onDialogKeydown(event: KeyboardEvent) {
       </button>
     </div>
 
-    <ul class="flex gap-2 overflow-x-auto pb-1" aria-label="Product image thumbnails">
-      <li v-for="(image, index) in visibleImages" :key={`${image.view}-${index}"` class="shrink-0">
+    <ul class="flex w-full min-w-0 gap-2 overflow-x-auto pb-1" aria-label="Product image thumbnails">
+      <li v-for="(image, index) in visibleImages" :key="`${image.view}-${index}`" class="shrink-0">
         <button
           type="button"
           class="block h-20 w-16 overflow-hidden border transition-colors"

@@ -12,6 +12,7 @@ import CollectionEditorialFeature from '../components/collection/CollectionEdito
 import CollectionLoadingState from '../components/collection/CollectionLoadingState.vue'
 import CollectionEmptyState from '../components/collection/CollectionEmptyState.vue'
 import CollectionErrorState from '../components/collection/CollectionErrorState.vue'
+import StorefrontLayout from '../components/layout/StorefrontLayout.vue'
 import { getCollectionConfig, COLLECTION_PAGE_SIZE } from '../config/collections'
 import { useCollectionStore } from '../stores/collectionStore'
 import type { CollectionKey, CategorySlug } from '../types/catalog'
@@ -81,7 +82,8 @@ watch(
 </script>
 
 <template>
-  <main class="min-h-screen bg-ivory text-black">
+  <StorefrontLayout>
+    <div class="bg-ivory text-black">
     <CollectionBreadcrumbs :collection="config" :category="activeCategory" />
     <CollectionHero :config="config" />
     <CategoryNavigation :collection="config" :active-category="activeCategory" />
@@ -99,5 +101,6 @@ watch(
     </section>
 
     <CollectionEditorialFeature :config="config" />
-  </main>
+    </div>
+  </StorefrontLayout>
 </template>

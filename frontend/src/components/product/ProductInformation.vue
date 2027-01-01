@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import BaseBadge from '../BaseBadge.vue'
+import { resolveBadgeVariant } from '../../utils/badges'
 import type { ProductDetail } from '../../types/product'
 
 withDefaults(
@@ -33,7 +34,7 @@ withDefaults(
         <span>{{ product.price }}</span>
         <span v-if="product.originalPrice" class="text-sm text-stone line-through">{{ product.originalPrice }}</span>
       </div>
-      <BaseBadge v-if="product.badge" variant="new">{{ product.badge }}</BaseBadge>
+      <BaseBadge v-if="product.badge" :variant="resolveBadgeVariant(product.badge)">{{ product.badge }}</BaseBadge>
     </div>
 
     <dl v-if="selectedColor || selectedSize || availabilityText" class="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2 sm:gap-x-6">
